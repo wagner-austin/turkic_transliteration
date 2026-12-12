@@ -17,7 +17,7 @@ from turkic_translit.corpus.inventory import (
     source_alphabets,
 )
 
-SYNTHETIC = """# comment line, ignored entirely
+SYNTHETIC = r"""# comment line, ignored entirely
 $Apo = [ʼ ' ʻ] ;
 ng $Apo > nʁ ;   # expands to one head per apostrophe
 $Apo > ʔ ;       # bare macro head, skipped
