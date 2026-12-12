@@ -125,27 +125,12 @@ Uzbek has 19 rather than 20. Passage 5 of Text 2 was withdrawn at source because
 The transliteration rules, the corpus-download and filtering CLIs, and the cleaning script are released (\S\ref{sec:ipa}). The cleaning pass writes a manifest recording, per language, the input line count and the counts dropped as duplicate, short, and low-IPA-ratio, together with the equalisation budget, so the reported corpus sizes can be audited against the intermediate artefacts rather than taken on trust.
 
 % -----------------------------------------------------------------------------
-% NOTE TO CO-AUTHORS — RESOLVE BEFORE SUBMISSION, DO NOT LEAVE IN FINAL TEXT
-%
-% The prose above says "a fastText language-identification classifier" without
-% naming the model, because the record and the released code disagree:
-%
-%   * LSTM/corpora_raw/manifest.json records  "lid_model": "lid218e"
-%     (NLLB's 218-language script-aware classifier) for the run that actually
-%     produced these corpora on 2026-02-17.
-%   * The released turkic-transliteration package resolves lid.176 only.
-%     `git log -S lid218e -- src/turkic_translit/model_utils.py` is EMPTY on
-%     every branch: lid218e was never wired into the library. The script that
-%     wrote that manifest is not in either repository.
-%
-% So as things stand the released tool cannot rebuild the paper's corpora,
-% which undercuts the "valuable resource for Turkic research" framing.
-% Options: (a) name lid218e and disclose that the CLI ships lid.176;
-% (b) integrate lid218e into the package (INTEGRATION_PLAN_LID218E.md,
-% Option A, ~100 lines / 5 files) so the tool reproduces the data;
-% (c) rebuild with lid.176 and retrain. Recommend (b).
-%
-% SECOND OPEN ITEM: LSTM/data/perception/manifest.json records that the
-% Finnish passages still want a native-speaker spot-check on the source
-% orthography before publication use.
+% HISTORICAL NOTE (resolved in v0.5.x):
+% The original February 2026 draft had two open reproducibility items:
+%   1. The 2026-02-17 corpora used lid218e while early package releases
+%      shipped lid.176 only. lid218e is now fully integrated in
+%      turkic_translit and exercised against real weights in the test suite.
+%   2. The Finnish perception passages lacked native-speaker orthographic
+%      review. Native-speaker review completed in 2026-08 and is recorded in
+%      LSTM/data/perception/manifest.json.
 % -----------------------------------------------------------------------------
