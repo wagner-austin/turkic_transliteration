@@ -23,6 +23,7 @@ ng $Apo > nʁ ;   # expands to one head per apostrophe
 $Apo > ʔ ;       # bare macro head, skipped
 $Vow $Apo > x ;  # macro-bearing base, skipped
 sh > ʃ ;
+\' > ʔ ;         # ICU backslash-escaped single character, not a digraph
 a > ɑ ;          # single character, not a head
 e { j > i ;      # context rule, skipped
 :: NFC ;
@@ -95,3 +96,17 @@ def test_loan_letters_keep_their_values_in_the_emitted_sets() -> None:
     """
     assert "h" in emitted_characters("ky")
     assert "h" in emitted_characters("kk")
+
+
+def test_icu_backslash_escapes_do_not_leak_backslash_into_emitted_characters() -> None:
+    """``fi_ipa.rules`` escapes apostrophe as ``\\' > ʔ ;``, which is one character.
+
+    Treating ``\\'`` as a two-character head fed literal backslashes into the
+    seam sweep, which passed through ICU unchanged and admitted ``\\`` into
+    Finnish's cleaned corpus inventory. Unescaping ICU backslash escapes keeps
+    ``\\`` out while retaining ``ʔ`` via the apostrophe sweep.
+    """
+    emitted = emitted_characters("fi")
+
+    assert "\\" not in emitted
+    assert "ʔ" in emitted
