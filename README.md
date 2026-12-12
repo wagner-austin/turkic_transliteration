@@ -17,11 +17,13 @@ rule files** in `src/turkic_translit/rules/`, so adding a language means adding 
 `.rules` file — no code change, and the CLI, the library API (`to_ipa`/`to_latin`)
 and the web demo all pick it up at once.
 
-**Supported languages** (verified by the test suite): Azerbaijani, Finnish,
-Kazakh, Kyrgyz, Turkish, Uyghur, and Uzbek (both Cyrillic and Latin input).
-IPA output is available for all of them; Latin output covers Kazakh and
-Kyrgyz (Cyrillic → Latin, with optional embedded Arabic-script handling)
-and Turkish (diacritic folding to ASCII).
+**Supported languages** (verified by the test suite): Azerbaijani (`az`),
+Finnish (`fi`), Kazakh (`kk`), Kyrgyz (`ky`), Russian (`ru`), Turkish (`tr`),
+Uyghur (`ug`), and Uzbek (both Latin `uz` and Cyrillic `uzc` input — nine IPA
+rule files covering eight languages). IPA output is available for all of them;
+Latin output covers Kazakh and Kyrgyz (Cyrillic → Latin, with optional embedded
+Arabic-script handling via `ar_lat.rules`) and Turkish (diacritic folding to
+ASCII).
 
 ## Install
 
@@ -33,14 +35,18 @@ pip install turkic-translit
 turkic-translit web          # or any of the commands below
 ```
 
-**The PyPI release can lag the rules on `main`.** A rule fix reaches PyPI
-only with the next release, and a corpus transliterated with an older
-release carries the older rules; 0.5.9, for example, still writes Kazakh,
-Kyrgyz and Cyrillic Uzbek ‹щ› as `ɕː`, which `main` corrected to `ʃː`. To
-build a corpus with the current rules, install from the repository:
+**Pin a release version or commit SHA for reproducible experiments.** A rule
+fix reaches PyPI only with the next release, and a corpus transliterated with
+an older release carries the older rules (for example, `0.5.9` still wrote
+Kazakh, Kyrgyz, and Cyrillic Uzbek ‹щ› as `ɕː`, which `0.5.10`+ corrected to
+`ʃː`, and `0.5.12` added Kazakh legacy-font folds). For reproducible research
+runs, install an exact tagged release or pinned commit SHA rather than floating
+`main`:
 
 ```bash
-pip install "git+https://github.com/wagner-austin/turkic_transliteration.git"
+pip install "turkic-translit==0.5.13"
+# or pin a specific commit:
+pip install "git+https://github.com/wagner-austin/turkic_transliteration.git@<commit-sha>"
 ```
 
 The install brings PyTorch with it (for the language-model commands), so
@@ -132,7 +138,7 @@ turkic-translit translit --lang kk --in text.txt \
 ```
 
 - `--lang` — any code advertised by the rules directory; IPA is available
-  for `az`, `fi`, `kk`, `ky`, `tr`, `ug`, `uz` and `uzc` (Uzbek Cyrillic)
+  for `az`, `fi`, `kk`, `ky`, `ru`, `tr`, `ug`, `uz` and `uzc` (Uzbek Cyrillic)
 - `--in` — input file, or `-` for stdin (default: `-`)
 - `--out-latin` — Latin output path, or `-` for stdout. Omit to skip.
   Only meaningful for languages with `<lang>_lat.rules` (`kk`, `ky`, `tr`).
@@ -193,9 +199,11 @@ turkic-clean-corpus --input-dir raw --output-dir clean
   become spaces; lines shorter than `--min-line-chars` (default 30) are
   dropped; repeated lines are dropped, keeping the first. The order and
   the reason for each stage are in `turkic_translit/corpus/clean.py`.
-- Last, every corpus in one run is cut to the size of the smallest, so a
-  cross-language comparison measures languages rather than data volume.
-  Clean one language on its own to keep all of it.
+- Last, every corpus in one run is truncated on whole-line boundaries to the
+  character count of the smallest cleaned corpus in the set, giving all files a
+  common character ceiling (actual per-language `chars_written` land slightly at
+  or below that ceiling because lines are never split mid-line, and are recorded
+  in `cleaning_manifest.json`). Clean one language on its own to keep all of it.
 - The manifest counts every drop and replacement, and fingerprints the
   rule files and symbol map the run used.
 - Clean only text transliterated by the same version of the rules: the
