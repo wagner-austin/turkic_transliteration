@@ -17,6 +17,7 @@ them character by character.
 
 from __future__ import annotations
 
+import re
 import unicodedata as ud
 from functools import cache, lru_cache
 from typing import Final
@@ -24,6 +25,7 @@ from typing import Final
 from turkic_translit.core import _RULE_DIR, to_ipa
 
 APOSTROPHES: Final = ("'", "ʻ", "’", "ʼ")
+_ICU_ESCAPE_RE: Final = re.compile(r"\\(.)")
 
 _RUSSIAN_LETTERS: Final = "абвгдеёжзийклмнопрстуфхцчшщъыьэюя"
 
@@ -106,8 +108,10 @@ def heads_from_source(source: str) -> list[str]:
             if base and "$" not in base:
                 heads.extend(base + mark for mark in APOSTROPHES)
             continue
-        if left and "$" not in left and len(left) > 1:
-            heads.append(left)
+        if left and "$" not in left:
+            unescaped = _ICU_ESCAPE_RE.sub(r"\1", left)
+            if len(unescaped) > 1:
+                heads.append(unescaped)
     return heads
 
 
