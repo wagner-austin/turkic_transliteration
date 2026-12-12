@@ -31,9 +31,9 @@ The project follows a standard Python package structure:
 
 ### Code Style
 
-- Format and lint with Ruff: `ruff format` and `ruff check --fix .`
+- Format and lint with Ruff: `make format` runs `ruff check --fix .` and `ruff format .`
 - Write type hints and use mypy: `mypy --strict`
-- `make lint` runs all three together; `make check` runs lint + tests.
+- `make lint` checks guards, `ruff check`, `ruff format --check`, and `mypy --strict` without modifying files; `make check` runs `make lint` and `make test`.
 
 ### Logging & Errors
 

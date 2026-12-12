@@ -1,36 +1,33 @@
 % =============================================================================
-% !!! STALE AS OF 2026-08-28 — DO NOT COPY NUMBERS FROM THIS FILE !!!
+% !!! ARCHIVED HISTORICAL DRAFT (2026-02 BUILD) — DO NOT COPY AS CURRENT !!!
 %
-% This section describes the 2026-02 corpus build. The live paper does not.
+% Status updated 2026-12-12:
+% This file is retained as the historical draft describing the 2026-02 corpus
+% build (10,215,670 chars, Uyghur binding, LSTM/corpora_clean_2026-02). Do NOT
+% copy its counts, pipeline details, or open-item notes as current state.
 %
-%   this file                    10,215,670 chars, Uyghur binding
-%   overleaf-tu-paper/           11,658,775 chars, Uzbek binding
-%     LM_MI_LSA_template.tex
+% What has changed since this draft was written:
+%   1. Corpus lineage: the Tu+11 proceedings manuscript (LM_MI_LSA_template.pdf)
+%      used LSTM/rebuild_2026-08/corpora_clean_v3 (11,658,775 Uzbek ceiling,
+%      later found to carry the <щ> -> ɕː bug); v4-v6 fixed <щ> -> ʃː and added
+%      Russian; the current reproducible build under turkic-translit v0.5.13 is
+%      documented in LSTM/CORPORA.md and LSTM/README.md.
+%   2. lid218e IS now integrated into turkic-download-corpus (--lid-model lid218e)
+%      with SHA-256-verified weight downloads from the package's HF mirror, so the
+%      old CO-AUTHOR NOTE below about lid218e not being wired in is resolved.
+%   3. Cleaning stages: turkic-clean-corpus now includes pre-transliteration
+%      normalization/folds, TransliterationRecord enforcement, symbol
+%      harmonization, IPA-ratio filtering, whole-token foreign-token dropping,
+%      non-IPA sanitization, short-line dropping, deduplication, and whole-line
+%      truncation to a shared ceiling (not exact identical written char counts).
+%   4. Splitting: char_lstm/train.py slices the first 10,000,000 codepoints by
+%      character offset (70/15/15); character-offset slicing can split a line
+%      across a boundary, so positional slicing does not guarantee zero shared
+%      lines/documents across split boundaries.
+%   5. Finnish perception passages completed native-speaker review on 2026-08-12
+%      (see LSTM/docs/finnish-translation-review-2026-08-12.md).
 %
-% The live paper's numbers correspond to
-% LSTM/rebuild_2026-08/corpora_clean_v3, whose cleaning_manifest.json declares
-% 11,658,775 with Uzbek binding and whose per-language chars_written match its
-% files exactly. The 10,215,670 figure here corresponds to
-% LSTM/corpora_clean_2026-02, which is superseded.
-%
-% See LSTM/CORPORA.md for the three generations, which is current, and what
-% each does and does not record about how it was built.
-%
-% Whoever revises this section: the prose is still good, the pipeline
-% description is still accurate, and the counts and the binding language are
-% the parts that moved. Table~\ref{tab:corpora} needs regenerating from the v3
-% manifest.
-%
-% The NOTE TO CO-AUTHORS at the foot of this file still stands as written:
-% lid218e was never wired into the released package, so the raw-corpus
-% filtering step is not reproducible from the tool.
-%
-% What does NOT undercut the claim, despite a 2026-08-28 assertion to the
-% contrary that was wrong: v3's rules_fingerprint. All eight entries match
-% this package today. symbol_map is hashed as the PARSED TABLE re-encoded as
-% JSON (corpus/clean.py, rules_fingerprint), not as symbol_map.csv; its seven
-% siblings are file digests, which is what made the wrong comparison look
-% right. The transliteration half of the pipeline is accounted for.
+% The historical body below is preserved verbatim for archival traceability.
 % =============================================================================
 % Tu+ Conference Proceedings — Training Datasets section
 % Draft author: Austin Wagner
